@@ -33,7 +33,7 @@ LFLAGS += -L../libraries/htmodloader/lib -lhtmodloader
 vpath %.c $(SRC_DIRS)
 vpath %.cpp $(SRC_DIRS)
 
-.PHONY: all clean
+.PHONY: all clean verify
 
 all: $(DIST_DIR)
 	-@$(MAKE) $(BIN_TARGET)
@@ -55,5 +55,9 @@ $(DIST_DIR):
 	mkdir dist
 
 clean:
-	-@del .\dist\*.o
-	-@del .\dist\*.dll
+	-@$(RM) $(DIST_DIR)/*.o $(DIST_DIR)/*.dll
+
+# Check that the frame-limiter signature still matches a Sky.exe build.
+# Usage: mingw32-make verify SKY_EXE="D:/Steam/.../Sky.exe"
+verify:
+	@python tools/verify_sky.py "$(SKY_EXE)"
